@@ -1,0 +1,14 @@
+.app-container {
+    text-align: center;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #263b80;
+}
+
+p {
+    color: #666;
+    font-size: 18px;
+}
