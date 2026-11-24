@@ -1,0 +1,285 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.users-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+/* Header */
+
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 40px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.users-header h1 {
+  color: #243b55;
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.users-header p {
+  color: #666;
+  margin: 0;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.back-btn {
+  background: #243b55;
+}
+
+/* Main Content */
+
+.users-content {
+  padding: 35px 40px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+/* Summary Cards */
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.summary-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.students-icon {
+  background: #e5efff;
+  color: #2864b4;
+}
+
+.instructors-icon {
+  background: #e5f6ed;
+  color: #21845a;
+}
+
+.courses-icon {
+  background: #fff0df;
+  color: #c47720;
+}
+
+.summary-card p {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.summary-card h2 {
+  margin: 0;
+  color: #243b55;
+  font-size: 27px;
+}
+
+/* Toolbar */
+
+.users-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.users-toolbar input {
+  width: 350px;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.users-toolbar input:focus {
+  border-color: #243b55;
+}
+
+.users-toolbar button {
+  background: #243b55;
+}
+
+/* Table */
+
+.users-table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+th {
+  color: #243b55;
+  background: #f8f9fb;
+  font-weight: 600;
+}
+
+td {
+  color: #444;
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background: #fafbfc;
+}
+
+td select {
+  padding: 7px 9px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+
+/* Status */
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.deactivated {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Actions */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.approve-btn {
+  background: #218838;
+}
+
+.deactivate-btn {
+  background: #d68910;
+}
+
+.delete-btn {
+  background: #c0392b;
+}
+
+/* Messages */
+
+.empty-message {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+}
+
+.error {
+  color: #c0392b;
+  margin-bottom: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .users-content {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .users-header {
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .users-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .users-toolbar input {
+    width: 100%;
+  }
+
+  .users-table-container {
+    padding: 10px;
+  }
+}

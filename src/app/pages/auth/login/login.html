@@ -1,27 +1,43 @@
-
 <div class="auth-container">
   <div class="auth-card">
     <h1>Welcome Back</h1>
     <p>Login to your ELMS account</p>
 
-    <form (ngSubmit)="login()">
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+
       <label>Email</label>
-      <input
-        type="email"
-        name="email"
-        [(ngModel)]="email"
-        placeholder="Enter your email"
-        required
-      />
+      <input type="email" formControlName="email" placeholder="Enter your email" />
+
+      @if (
+      loginForm.controls.email.touched &&
+      loginForm.controls.email.hasError('required')
+      ) {
+      <p class="message">Email is required.</p>
+      }
+
+      @if (
+      loginForm.controls.email.touched &&
+      loginForm.controls.email.hasError('email')
+      ) {
+      <p class="message">Enter a valid email address.</p>
+      }
 
       <label>Password</label>
-      <input
-        type="password"
-        name="password"
-        [(ngModel)]="password"
-        placeholder="Enter your password"
-        required
-      />
+      <div class="password-field">
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+          placeholder="Enter your password" />
+
+        <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+
+      @if (
+      loginForm.controls.password.touched &&
+      loginForm.controls.password.hasError('required')
+      ) {
+      <p class="message">Password is required.</p>
+      }
 
       <button type="submit" [disabled]="loading">
         {{ loading ? 'Logging in...' : 'Login' }}
@@ -29,7 +45,7 @@
     </form>
 
     @if (errorMessage) {
-      <p class="message">{{ errorMessage }}</p>
+    <p class="message">{{ errorMessage }}</p>
     }
 
     <p>

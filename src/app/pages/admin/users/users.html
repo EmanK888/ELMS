@@ -1,0 +1,128 @@
+<div class="users-page">
+
+    <header class="users-header">
+        <div>
+            <h1>User Management</h1>
+            <p>Manage students, instructors, and user accounts.</p>
+        </div>
+
+        <button class="back-btn" (click)="goToDashboard()">
+            Back to Dashboard
+        </button>
+    </header>
+
+    <main class="users-content">
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <div class="summary-icon students-icon">S</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2>{{ studentsCount }}</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon instructors-icon">I</div>
+                <div>
+                    <p>Total Instructors</p>
+                    <h2>{{ instructorsCount }}</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon courses-icon">C</div>
+                <div>
+                    <p>Total Courses</p>
+                    <h2>{{ coursesCount === null ? '—' : coursesCount }}</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="users-toolbar">
+            <input type="text" [(ngModel)]="searchTerm" placeholder="Search by name or email..." />
+
+            <button (click)="loadUsers()">Refresh</button>
+        </div>
+
+        <p *ngIf="loading">Loading users...</p>
+
+        <p class="error" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </p>
+
+        <div class="users-table-container" *ngIf="!loading">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let user of filteredUsers">
+
+                        <td>{{ user.fullName }}</td>
+                        <td>{{ user.email }}</td>
+
+                        <td>
+                            <select [ngModel]="user.role" (ngModelChange)="changeRole(user.uid, $event)">
+                                <option value="student">Student</option>
+                                <option value="instructor">Instructor</option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <span class="status" [ngClass]="user.status">
+                                {{ user.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ user.createdAt?.toDate() | date:'shortDate' }}
+                        </td>
+
+                        <td class="actions">
+
+                            <button *ngIf="user.status === 'pending'" class="approve-btn"
+                                (click)="changeStatus(user.uid, 'active')">
+                                Approve
+                            </button>
+
+                            <button *ngIf="user.status === 'active'" class="deactivate-btn"
+                                (click)="changeStatus(user.uid, 'deactivated')">
+                                Deactivate
+                            </button>
+
+                            <button *ngIf="user.status === 'deactivated'" class="approve-btn"
+                                (click)="changeStatus(user.uid, 'active')">
+                                Activate
+                            </button>
+
+                            <button class="delete-btn" (click)="deleteUser(user.uid)">
+                                Delete
+                            </button>
+
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="filteredUsers.length === 0">
+                        <td colspan="6" class="empty-message">
+                            No users found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </main>
+</div>

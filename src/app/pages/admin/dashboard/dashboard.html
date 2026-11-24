@@ -1,0 +1,63 @@
+
+<div class="dashboard">
+
+    <header class="dashboard-header">
+        <div class="header-text">
+            <span class="dashboard-label">ADMINISTRATION</span>
+            <h1>Welcome to ELMS</h1>
+            <p>Manage your learning platform from one place.</p>
+        </div>
+
+        <button class="logout-btn" (click)="logout()">
+            <span>↪</span>
+            Logout
+        </button>
+    </header>
+
+    <main class="dashboard-content">
+
+        <section class="welcome-section">
+            <div>
+                <h2>Administration Panel</h2>
+                <p>
+                    Manage your platform users and control account access.
+                </p>
+            </div>
+         
+        </section>
+
+        <h2 class="section-title">Management</h2>
+
+        <section class="management-grid">
+
+            <div class="dashboard-card">
+
+               
+
+                <div class="card-content">
+                    <h3>User Management</h3>
+                    <p>
+                        View students and instructors, approve new accounts,
+                        update account status, and manage user roles.
+                    </p>
+                </div>
+
+                <button
+                    class="manage-btn"
+                    routerLink="/admin/users"
+                >
+                    Manage Users
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        ELMS - E-Learning Management System
+    </footer>
+
+</div>

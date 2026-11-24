@@ -1,40 +1,62 @@
-
 <div class="auth-container">
   <div class="auth-card">
     <h1>Create Account</h1>
     <p>Join our Learning Management System</p>
 
-    <form (ngSubmit)="register()">
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+
       <label>Full Name</label>
-      <input
-        type="text"
-        name="fullName"
-        [(ngModel)]="fullName"
-        placeholder="Enter your full name"
-        required
-      />
+      <input type="text" formControlName="fullName" placeholder="Enter your full name" />
+
+      @if (
+      registerForm.controls.fullName.touched &&
+      registerForm.controls.fullName.hasError('required')
+      ) {
+      <p class="message">Full name is required.</p>
+      }
 
       <label>Email</label>
-      <input
-        type="email"
-        name="email"
-        [(ngModel)]="email"
-        placeholder="Enter your email"
-        required
-      />
+      <input type="email" formControlName="email" placeholder="Enter your email" />
 
+      @if (
+      registerForm.controls.email.touched &&
+      registerForm.controls.email.hasError('required')
+      ) {
+      <p class="message">Email is required.</p>
+      }
+
+      @if (
+      registerForm.controls.email.touched &&
+      registerForm.controls.email.hasError('email')
+      ) {
+      <p class="message">Enter a valid email address.</p>
+      }
       <label>Password</label>
-      <input
-        type="password"
-        name="password"
-        [(ngModel)]="password"
-        placeholder="Enter your password"
-        minlength="6"
-        required
-      />
+      <div class="password-field">
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+          placeholder="Enter your password" />
+
+        <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+
+      @if (
+      registerForm.controls.password.touched &&
+      registerForm.controls.password.hasError('required')
+      ) {
+      <p class="message">Password is required.</p>
+      }
+
+      @if (
+      registerForm.controls.password.touched &&
+      registerForm.controls.password.hasError('minlength')
+      ) {
+      <p class="message">Password must be at least 6 characters.</p>
+      }
 
       <label>Register As</label>
-      <select name="role" [(ngModel)]="role">
+      <select formControlName="role">
         <option value="student">Student</option>
         <option value="instructor">Instructor</option>
       </select>
@@ -45,7 +67,7 @@
     </form>
 
     @if (errorMessage) {
-      <p class="message">{{ errorMessage }}</p>
+    <p class="message">{{ errorMessage }}</p>
     }
 
     <p>

@@ -6,8 +6,8 @@ import {
     signInWithEmailAndPassword,
     signOut,
     onAuthStateChanged,
+    deleteUser,
     User as FirebaseUser
-
 } from 'firebase/auth';
 
 import {
@@ -32,34 +32,38 @@ export class AuthService {
         role: RegistrationRole
     ): Promise<void> {
 
-        // 1. Create account in Firebase Authentication
         const credential = await createUserWithEmailAndPassword(
             auth,
             email,
             password
         );
 
-        // 2. Get the user's unique ID
         const uid = credential.user.uid;
 
-        // 3. Prepare user data
         const userData = {
-            uid: uid,
-            fullName: fullName,
-            email: email,
-            role: role,
+            uid,
+            fullName,
+            email,
+            role,
             status: 'pending',
             createdAt: serverTimestamp()
         };
 
-        // 4. Save user data in Firestore
-        await setDoc(doc(db, 'Users', uid), userData);
+        try {
+            await setDoc(doc(db, 'Users', uid), userData);
+        } catch (error) {
+            await deleteUser(credential.user);
+            throw error;
+        }
     }
+
 
     async login(
         email: string,
         password: string
     ): Promise<User> {
+
+        console.time('1. Firebase Authentication');
 
         const credential = await signInWithEmailAndPassword(
             auth,
@@ -67,22 +71,35 @@ export class AuthService {
             password
         );
 
+        console.timeEnd('1. Firebase Authentication');
+
         const uid = credential.user.uid;
+
+        console.time('2. Firestore User Data');
 
         const userData = await this.getUserData(uid);
 
+        console.timeEnd('2. Firestore User Data');
+
         if (!userData) {
+            console.time('3. Sign Out');
             await signOut(auth);
+            console.timeEnd('3. Sign Out');
+
             throw new Error('User data not found.');
         }
 
         if (userData.status === 'deactivated') {
+            console.time('3. Sign Out');
             await signOut(auth);
+            console.timeEnd('3. Sign Out');
+
             throw new Error('Your account has been deactivated.');
         }
 
         return userData;
     }
+
     async logout(): Promise<void> {
         await signOut(auth);
     }
@@ -95,6 +112,28 @@ export class AuthService {
         }
 
         return null;
+    }
+
+    async getCurrentUserProfile(): Promise<User | null> {
+        const firebaseUser = await new Promise<FirebaseUser | null>((resolve) => {
+            const unsubscribe = onAuthStateChanged(auth, (user) => {
+                unsubscribe();
+                resolve(user);
+            });
+        });
+
+        if (!firebaseUser) {
+            return null;
+        }
+
+        const user = await this.getUserData(firebaseUser.uid);
+
+        if (!user || user.status === 'deactivated') {
+            await signOut(auth);
+            return null;
+        }
+
+        return user;
     }
 
     onAuthStateChanged(callback: (user: FirebaseUser | null) => void) {
