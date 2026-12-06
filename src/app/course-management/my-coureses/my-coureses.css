@@ -1,0 +1,20 @@
+.card {
+  border-radius: 10px;
+}
+
+.course-card {
+  transition: 0.2s;
+}
+
+.course-card:hover {
+  background-color: #f8faff;
+}
+
+.nav-link {
+  color: #6c757d;
+}
+
+.nav-link.active {
+  color: #2563eb !important;
+  font-weight: 600;
+}

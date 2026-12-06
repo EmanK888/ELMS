@@ -46,7 +46,30 @@ export const routes: Routes = [
         }
     },
     {
-        path: '**',
-        redirectTo: 'login'
-    }
+        path: 'instructor/my-courses',
+        loadComponent: () =>
+        import('./course-management/my-coureses/my-coureses')
+            .then(m => m.MyCoureses),
+            canActivate: [userAccessGuard],
+            data: {
+                roles: ['instructor'],
+                statuses: ['active']
+            }
+          },
+
+          {
+           path: 'admin/courses',
+           loadComponent: () =>
+           import('./course-management/admin-courses/admin-courses') 
+             .then(m => m.AdminCourses),
+            canActivate: [userAccessGuard],
+            data: {
+                roles: ['admin'],
+                statuses: ['active']
+            }       
+          },
+            {
+                path: '**',
+                redirectTo: 'login'
+            },
 ];

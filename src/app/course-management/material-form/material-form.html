@@ -1,0 +1,56 @@
+<div class="modal-header">
+  <h5 class="modal-title">Add New Material</h5>
+
+  <button
+    type="button"
+    class="btn-close"
+    (click)="cancel.emit()">
+  </button>
+</div>
+
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-body">
+
+    <div class="mb-3">
+      <label class="form-label">Material Title</label>
+
+      <input
+        type="text"
+        class="form-control"
+        name="title"
+        [(ngModel)]="title"
+        placeholder="Enter material title"
+        required>
+    </div>
+
+      <div class="mb-3">
+      <label class="form-label">Material URL</label>
+
+      <input
+        type="url"
+        class="form-control"
+        name="url"
+        [(ngModel)]="url"
+        placeholder="Paste material link"
+        required>
+    </div>
+
+  </div>
+
+   <div class="modal-footer">
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="cancel.emit()">
+      Cancel
+    </button>
+
+    <button type="submit" class="btn btn-primary">
+      Save Material
+    </button>
+
+  </div>
+
+</form>
