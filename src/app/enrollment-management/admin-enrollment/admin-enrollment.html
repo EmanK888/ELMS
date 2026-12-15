@@ -1,0 +1,100 @@
+<header class="page-header">
+  <div>
+    <span class="eyebrow">Administration</span>
+    <h1>Enrollment Management</h1>
+    <p class="subtitle">Enroll students in courses and manage who is registered in each one.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn-link" routerLink="/admin">&larr; Dashboard</a>
+    <button type="button" class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="content">
+  <section class="hero">
+    <h2>Course Enrollments</h2>
+    <p>Choose a student and a course, then enroll. You can remove an enrollment at any time.</p>
+  </section>
+
+  @if (errorMessage()) {
+    <p class="alert error" role="alert">{{ errorMessage() }}</p>
+  }
+  @if (successMessage()) {
+    <p class="alert success" role="status">{{ successMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else {
+    <form class="card" [formGroup]="form" (ngSubmit)="enroll()" novalidate>
+      <h3>New enrollment</h3>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="student">Student</label>
+          <select id="student" formControlName="studentId">
+            <option value="" disabled>Select a student</option>
+            @for (student of activeStudents(); track student.uid) {
+              <option [value]="student.uid">{{ student.fullName }} ({{ student.email }})</option>
+            }
+          </select>
+          @if (form.controls.studentId.touched && form.controls.studentId.invalid) {
+            <small class="field-error">Please select a student.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="course">Course</label>
+          <select id="course" formControlName="courseId">
+            <option value="" disabled>Select a course</option>
+            @for (course of activeCourses(); track course.id) {
+              <option [value]="course.id">{{ course.title }}</option>
+            }
+          </select>
+          @if (form.controls.courseId.touched && form.controls.courseId.invalid) {
+            <small class="field-error">Please select a course.</small>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Enrolling...' : 'Enroll student' }}
+      </button>
+    </form>
+
+    <h2 class="section-title">Enrolled students by course</h2>
+
+    <div class="card-grid">
+      @for (group of enrollmentsByCourse(); track group.course.id) {
+        <article class="card">
+          <h3>{{ group.course.title }}</h3>
+          <span class="badge">{{ group.rows.length }} enrolled</span>
+
+          @if (group.rows.length === 0) {
+            <p>No students enrolled yet.</p>
+          } @else {
+            <ul class="list">
+              @for (row of group.rows; track row.enrollment.id) {
+                <li>
+                  <span>
+                    {{ row.studentName }}
+                    @if (row.studentEmail) {
+                      <span class="meta">{{ row.studentEmail }}</span>
+                    }
+                  </span>
+                  <button type="button" class="btn-small danger" (click)="remove(row.enrollment)">
+                    Remove
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </article>
+      } @empty {
+        <p class="muted">No courses found.</p>
+      }
+    </div>
+  }
+</main>
+
+<footer class="page-footer">ELMS - E-Learning Management System</footer>

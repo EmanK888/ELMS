@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 import { userAccessGuard } from './guards/user-access.guard';
 
@@ -68,6 +67,54 @@ export const routes: Routes = [
                 statuses: ['active']
             }       
           },
+
+    // ===== P3: Enrollment, Student Courses & Assignments (start) =====
+    {
+        path: 'admin/enrollments',
+        loadComponent: () =>
+            import('./enrollment-management/admin-enrollment/admin-enrollment')
+                .then(m => m.AdminEnrollment),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['admin'],
+            statuses: ['active']
+        }
+    },
+    {
+        path: 'student/courses',
+        loadComponent: () =>
+            import('./enrollment-management/student-courses/student-courses')
+                .then(m => m.StudentCourses),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['student'],
+            statuses: ['active']
+        }
+    },
+    {
+        path: 'student/courses/:courseId',
+        loadComponent: () =>
+            import('./enrollment-management/course-details/course-details')
+                .then(m => m.CourseDetails),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['student'],
+            statuses: ['active']
+        }
+    },
+    {
+        path: 'instructor/assignments',
+        loadComponent: () =>
+            import('./assignment-management/instructor-assignments/instructor-assignments')
+                .then(m => m.InstructorAssignments),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['instructor'],
+            statuses: ['active']
+        }
+    },
+    // ===== P3 (end) =====
+
             {
                 path: '**',
                 redirectTo: 'login'

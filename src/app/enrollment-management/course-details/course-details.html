@@ -1,0 +1,49 @@
+<header class="page-header">
+  <div>
+    <span class="eyebrow">Student</span>
+    <h1>Course Details</h1>
+    <p class="subtitle">Description and learning materials of your course.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn-link" routerLink="/student/courses">&larr; My courses</a>
+    <button type="button" class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="content">
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else if (errorMessage()) {
+    <p class="alert error" role="alert">{{ errorMessage() }}</p>
+  } @else if (course(); as current) {
+    <section class="hero">
+      <h2>{{ current.title }}</h2>
+      <p>{{ current.description }}</p>
+    </section>
+
+    @if (current.status === 'archived') {
+      <p class="alert error">This course is archived.</p>
+    }
+
+    <section class="card">
+      <h3>Materials</h3>
+      <ul class="list">
+        @for (material of materials(); track material.id) {
+          <li>
+            <span>{{ material.title }}</span>
+            <a
+              class="btn-small"
+              [href]="material.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open</a>
+          </li>
+        } @empty {
+          <li class="muted">No materials have been added yet.</li>
+        }
+      </ul>
+    </section>
+  }
+</main>
+
+<footer class="page-footer">ELMS - E-Learning Management System</footer>

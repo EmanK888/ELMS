@@ -100,6 +100,11 @@ async login(): Promise<void> {
       console.log('Navigating to instructor courses...');
       await this.router.navigate(['/instructor/my-courses']);
 
+    // P3: active students go to their courses page
+    } else if (user.status === 'active' && user.role === 'student') {
+      console.log('Navigating to student courses...');
+      await this.router.navigate(['/student/courses']);
+
     } else {
       this.errorMessage = 'Your account status or role is not recognized.';
       console.log('Unrecognized role or status:', user);

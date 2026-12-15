@@ -1,0 +1,116 @@
+<header class="page-header">
+  <div>
+    <span class="eyebrow">Instructor</span>
+    <h1>Assignments</h1>
+    <p class="subtitle">Create, edit and delete the assignments of your courses.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn-link" routerLink="/instructor/my-courses">&larr; My courses</a>
+    <button type="button" class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="content">
+  <section class="hero">
+    <h2>Course Assignments</h2>
+    <p>Pick one of your courses, then add assignments with a title, description and deadline.</p>
+  </section>
+
+  @if (errorMessage()) {
+    <p class="alert error" role="alert">{{ errorMessage() }}</p>
+  }
+  @if (successMessage()) {
+    <p class="alert success" role="status">{{ successMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else if (courses().length === 0 && !errorMessage()) {
+    <p class="muted">You do not have any courses yet. Create a course first.</p>
+  } @else {
+    <div class="card">
+      <div class="field" style="margin-bottom: 0">
+        <label for="course">Course</label>
+        <select
+          id="course"
+          #courseSelect
+          [value]="selectedCourseId()"
+          (change)="selectCourse(courseSelect.value)"
+        >
+          <option value="" disabled>Select a course</option>
+          @for (course of courses(); track course.id) {
+            <option [value]="course.id">{{ course.title }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (selectedCourseId()) {
+      <form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <h3>{{ editingId() ? 'Edit assignment' : 'New assignment' }}</h3>
+
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" type="text" formControlName="title" />
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <small class="field-error">
+              @if (form.controls.title.errors?.['required']) {
+                Title is required.
+              } @else {
+                Title must be at least 3 characters.
+              }
+            </small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" rows="4" formControlName="description"></textarea>
+          @if (form.controls.description.touched && form.controls.description.invalid) {
+            <small class="field-error">Description is required.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="deadline">Deadline</label>
+          <input id="deadline" type="date" formControlName="deadline" />
+          @if (form.controls.deadline.touched && form.controls.deadline.invalid) {
+            <small class="field-error">Deadline is required.</small>
+          }
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : editingId() ? 'Update assignment' : 'Create assignment' }}
+        </button>
+        @if (editingId()) {
+          <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel</button>
+        }
+      </form>
+
+      <h2 class="section-title">Course assignments</h2>
+
+      <div class="card-grid">
+        @for (assignment of assignments(); track assignment.id) {
+          <article class="card assignment" [class.overdue]="assignment.deadline < today">
+            <h3>{{ assignment.title }}</h3>
+            <span class="due">
+              Due {{ assignment.deadline | date: 'mediumDate' }}
+              @if (assignment.deadline < today) {
+                (overdue)
+              }
+            </span>
+            <p>{{ assignment.description }}</p>
+            <div class="actions">
+              <button type="button" class="btn-small" (click)="startEdit(assignment)">Edit</button>
+              <button type="button" class="btn-small danger" (click)="remove(assignment)">Delete</button>
+            </div>
+          </article>
+        } @empty {
+          <p class="muted">No assignments for this course yet.</p>
+        }
+      </div>
+    }
+  }
+</main>
+
+<footer class="page-footer">ELMS - E-Learning Management System</footer>
