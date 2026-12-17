@@ -1,0 +1,245 @@
+.grading-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    color: #263238;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.page-header h1 {
+    margin: 8px 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #64748b;
+    margin: 0;
+}
+
+.filter-card,
+.summary-card,
+.message-card,
+.submission-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.filter-card label,
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.filter-card select {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 15px;
+}
+
+.summary-card {
+    display: inline-flex;
+    min-width: 200px;
+    align-items: center;
+}
+
+.summary-label {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    margin: 8px 0 0;
+    font-size: 28px;
+}
+
+.submissions-section>h2 {
+    margin: 30px 0 18px;
+}
+
+.submission-card {
+    margin-bottom: 18px;
+}
+
+.submission-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.submission-header h3 {
+    margin: 0 0 6px;
+}
+
+.submission-header p {
+    margin: 0;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.status-badge {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-badge.graded {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.answer-section {
+    margin: 22px 0;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.answer-section h4 {
+    margin: 0 0 10px;
+}
+
+.answer-section p {
+    margin: 0;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.grading-form {
+    display: grid;
+    gap: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.filter-card select:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #3b82f6;
+}
+
+.grading-form button {
+    width: fit-content;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.grading-form button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.message-card {
+    color: #475569;
+}
+
+.message-card.error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.message-card.success {
+    color: #15803d;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+@media (max-width: 600px) {
+    .grading-page {
+        padding: 22px 14px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .submission-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .grading-form button {
+        width: 100%;
+    }
+}
+
+/* Submission Sections */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.graded-heading {
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 2px solid #e2e8f0;
+}
+
+/* Graded Submission Card */
+.graded-card {
+    border-left: 4px solid #16a34a;
+}
+
+.graded-card .answer-section {
+    background: #f0fdf4;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
