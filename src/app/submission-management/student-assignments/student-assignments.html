@@ -1,0 +1,126 @@
+<div class="assignments-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>My Assignments</h1>
+            <p>View and manage your course assignments.</p>
+        </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-card" *ngIf="!loading && !errorMessage">
+        <div class="progress-info">
+            <div>
+                <h3>Assignment Progress</h3>
+                <p>Completed assignments</p>
+            </div>
+            <span class="progress-number">{{ progress }}%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="progress"></div>
+        </div>
+
+        <p class="progress-caption">
+            {{ submittedCount }} of {{ assignments.length }} assignments submitted
+        </p>
+    </div>
+
+    <!-- Messages -->
+    <div class="message error" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <div class="message success" *ngIf="successMessage">
+        {{ successMessage }}
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" *ngIf="loading">
+        Loading assignments...
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && !errorMessage && assignments.length === 0">
+        <h3>No assignments found</h3>
+        <p>You don't have any assignments in your enrolled courses yet.</p>
+    </div>
+
+    <!-- Assignments -->
+    <div class="assignments-list" *ngIf="!loading && !errorMessage && assignments.length > 0">
+
+        <div class="assignment-card" *ngFor="let item of assignments">
+
+            <div class="assignment-header">
+                <div>
+                    <h2>{{ item.assignment.title }}</h2>
+                    <p class="deadline">
+                        Deadline: {{ item.assignment.deadline }}
+                    </p>
+                </div>
+
+                <span class="status" [ngClass]="item.status.toLowerCase()">
+                    {{ item.status }}
+                </span>
+            </div>
+
+            <p class="description">
+                {{ item.assignment.description }}
+            </p>
+
+            <!-- Submission Form -->
+            <form [formGroup]="getSubmissionForm(item.assignment.id)" (ngSubmit)="submitAnswer(item)"
+                *ngIf="item.status !== 'Graded'">
+
+                <label>Your Answer (Text or URL)</label>
+
+                <textarea formControlName="answer" rows="4"
+                    placeholder="Write your answer or paste your submission URL...">
+                </textarea>
+
+                <small class="validation-error" *ngIf="getSubmissionForm(item.assignment.id).get('answer')?.touched &&
+                           getSubmissionForm(item.assignment.id).get('answer')?.invalid">
+                    Please enter an answer (at least 2 characters).
+                </small>
+
+                <button type="submit" [disabled]="submitting">
+                    {{ submitting ? 'Submitting...' :
+                    item.status === 'Submitted' ? 'Update Submission' : 'Submit Assignment' }}
+                </button>
+
+            </form>
+
+            <!-- Grade and Feedback -->
+            <div class="grade-section" *ngIf="item.status === 'Graded'">
+
+                <h3>Grading Results</h3>
+
+                <div class="grade">
+                    Grade:
+                    <strong>{{ item.submission?.grade ?? 'Not available' }} / 100</strong>
+                </div>
+
+                <div class="feedback">
+                    <strong>Instructor Feedback:</strong>
+                    <p>{{ item.submission?.feedback || 'No feedback provided.' }}</p>
+                </div>
+
+                <div class="submitted-answer">
+                    <strong>Your Answer:</strong>
+                    <p>{{ item.submission?.answer }}</p>
+                </div>
+
+            </div>
+
+            <!-- Submitted Answer -->
+            <div class="submitted-answer" *ngIf="item.status === 'Submitted'">
+                <strong>Your submitted answer:</strong>
+                <p>{{ item.submission?.answer }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

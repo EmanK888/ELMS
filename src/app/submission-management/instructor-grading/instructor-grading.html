@@ -1,0 +1,189 @@
+<div class="grading-page">
+
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Instructor</span>
+            <h1>Grading Submissions</h1>
+            <p class="subtitle">Review student submissions and provide grades and feedback.</p>
+        </div>
+    </header>
+
+    <!-- Loading -->
+    <div class="message-card" *ngIf="loading">
+        Loading your courses...
+    </div>
+
+    <!-- Error -->
+    <div class="message-card error" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <!-- Success -->
+    <div class="message-card success" *ngIf="successMessage">
+        {{ successMessage }}
+    </div>
+
+    <ng-container *ngIf="!loading">
+
+        <!-- Course Selection -->
+        <section class="filter-card">
+            <label for="courseSelect">Select Course</label>
+
+            <select id="courseSelect" [(ngModel)]="selectedCourseId" (change)="onCourseChange()">
+
+                <option value="">Choose a course</option>
+
+                <option *ngFor="let course of courses" [value]="course.id">
+                    {{ course.title }}
+                </option>
+            </select>
+        </section>
+
+        <!-- Assignment Selection -->
+        <section class="filter-card" *ngIf="selectedCourseId">
+            <label for="assignmentSelect">Select Assignment</label>
+
+            <select id="assignmentSelect" [(ngModel)]="selectedAssignmentId" (change)="onAssignmentChange()">
+
+                <option value="">Choose an assignment</option>
+
+                <option *ngFor="let assignment of assignments" [value]="assignment.id">
+                    {{ assignment.title }}
+                </option>
+            </select>
+
+            <p *ngIf="loadingAssignments">Loading assignments...</p>
+
+            <p *ngIf="!loadingAssignments && assignments.length === 0">
+                No assignments found for this course.
+            </p>
+        </section>
+
+        <!-- Global Grading Summary -->
+        <section class="summary-card">
+            <div>
+                <span class="summary-label">Awaiting Grading - All Courses</span>
+                <h2>{{ pendingGradingCount }}</h2>
+            </div>
+        </section>
+
+        <!-- Submissions -->
+        <section class="submissions-section" *ngIf="selectedAssignmentId">
+
+            <!-- AWAITING GRADING -->
+            <div class="section-heading">
+                <h2>Awaiting Grading</h2>
+
+                <span class="status-badge">
+                    {{ pendingGradingItems.length }} Pending
+                </span>
+            </div>
+
+            <div *ngIf="loadingSubmissions" class="message-card">
+                Loading submissions...
+            </div>
+
+            <div *ngIf="!loadingSubmissions && gradingItems.length === 0" class="message-card">
+                No students have submitted this assignment yet.
+            </div>
+
+            <div *ngIf="!loadingSubmissions && gradingItems.length > 0 && pendingGradingItems.length === 0"
+                class="message-card success">
+                All submissions for this assignment have been graded.
+            </div>
+
+            <!-- Pending Submission Cards -->
+            <article class="submission-card" *ngFor="let item of pendingGradingItems">
+
+                <div class="submission-header">
+                    <div>
+                        <h3>Student</h3>
+                        <p>{{ item.studentName }}</p>
+                    </div>
+
+                    <span class="status-badge">
+                        Submitted
+                    </span>
+                </div>
+
+                <div class="answer-section">
+                    <h4>Submitted Answer</h4>
+                    <p>{{ item.submission.answer }}</p>
+                </div>
+
+                <div class="grading-form">
+
+                    <div class="form-group">
+                        <label>Grade (0–100)</label>
+
+                        <input type="number" min="0" max="100" [(ngModel)]="item.grade">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Feedback</label>
+
+                        <textarea rows="3" [(ngModel)]="item.feedback" placeholder="Write feedback for the student...">
+                        </textarea>
+                    </div>
+
+                    <button type="button" (click)="saveGrade(item)" [disabled]="saving">
+
+                        {{ saving ? 'Saving...' : 'Save Grade' }}
+                    </button>
+
+                </div>
+            </article>
+
+            <!-- GRADED SUBMISSIONS -->
+            <div class="section-heading graded-heading">
+                <h2>Graded Submissions</h2>
+
+                <span class="status-badge graded">
+                    {{ gradedItems.length }} Graded
+                </span>
+            </div>
+
+            <div *ngIf="!loadingSubmissions && gradedItems.length === 0" class="message-card">
+                No graded submissions yet.
+            </div>
+
+            <!-- Graded Submission Cards -->
+            <article class="submission-card graded-card" *ngFor="let item of gradedItems">
+
+                <div class="submission-header">
+                    <div>
+                        <h3>Student</h3>
+                        <p>{{ item.studentName }}</p>
+                    </div>
+
+                    <span class="status-badge graded">
+                        Graded
+                    </span>
+                </div>
+
+                <div class="answer-section">
+                    <h4>Submitted Answer</h4>
+                    <p>{{ item.submission.answer }}</p>
+                </div>
+
+                <div class="answer-section">
+                    <h4>Final Grade</h4>
+                    <p>
+                        <strong>{{ item.submission.grade }} / 100</strong>
+                    </p>
+                </div>
+
+                <div class="answer-section">
+                    <h4>Instructor Feedback</h4>
+                    <p>
+                        {{ item.submission.feedback || 'No feedback provided.' }}
+                    </p>
+                </div>
+
+            </article>
+
+        </section>
+
+    </ng-container>
+
+</div>

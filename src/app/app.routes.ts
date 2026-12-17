@@ -47,26 +47,26 @@ export const routes: Routes = [
     {
         path: 'instructor/my-courses',
         loadComponent: () =>
-        import('./course-management/my-coureses/my-coureses')
-            .then(m => m.MyCoureses),
-            canActivate: [userAccessGuard],
-            data: {
-                roles: ['instructor'],
-                statuses: ['active']
-            }
-          },
+            import('./course-management/my-coureses/my-coureses')
+                .then(m => m.MyCoureses),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['instructor'],
+            statuses: ['active']
+        }
+    },
 
-          {
-           path: 'admin/courses',
-           loadComponent: () =>
-           import('./course-management/admin-courses/admin-courses') 
-             .then(m => m.AdminCourses),
-            canActivate: [userAccessGuard],
-            data: {
-                roles: ['admin'],
-                statuses: ['active']
-            }       
-          },
+    {
+        path: 'admin/courses',
+        loadComponent: () =>
+            import('./course-management/admin-courses/admin-courses')
+                .then(m => m.AdminCourses),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['admin'],
+            statuses: ['active']
+        }
+    },
 
     // ===== P3: Enrollment, Student Courses & Assignments (start) =====
     {
@@ -114,9 +114,38 @@ export const routes: Routes = [
         }
     },
     // ===== P3 (end) =====
+    // ===== P4: Submissions & Grading (start) =====
+    {
+        path: 'student/my-assignments',
+        loadComponent: () =>
+            import('./submission-management/student-assignments/student-assignments')
+                .then(m => m.StudentAssignments),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['student'],
+            statuses: ['active']
+        }
+    },
+    {
+        path: 'instructor/grading',
+        loadComponent: () =>
+            import('./submission-management/instructor-grading/instructor-grading')
+                .then(m => m.InstructorGrading),
+        canActivate: [userAccessGuard],
+        data: {
+            roles: ['instructor'],
+            statuses: ['active']
+        }
+    },
 
-            {
-                path: '**',
-                redirectTo: 'login'
-            },
+    // ===== P4 (end) =====
+
+
+
+
+
+    {
+        path: '**',
+        redirectTo: 'login'
+    },
 ];
