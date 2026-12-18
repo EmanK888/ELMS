@@ -22,7 +22,6 @@ export class CourseService {
 async getInstructorCourses(instructorId: string): Promise<Course[]> {
 
   const courseRef = collection(db, 'Courses');
-
   const q = query(
     courseRef,
     where('instructorId', '==', instructorId)

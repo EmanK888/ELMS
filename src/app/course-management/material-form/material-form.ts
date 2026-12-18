@@ -25,8 +25,7 @@ export class MaterialForm {
 
   onSubmit(){
     if(!this.title.trim()||!this.url.trim()||!this.courseId.trim()){
-      return;
-    }
+      return;}
     this.saveChanges.emit({
       title: this.title,
       url: this.url,
