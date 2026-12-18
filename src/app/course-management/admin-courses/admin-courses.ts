@@ -6,9 +6,10 @@ import {CourseForm} from '../course-form/course-form'
 import {ChangeDetectorRef} from '@angular/core'
 import {CommonModule} from '@angular/common'
 import {FormsModule} from '@angular/forms'
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [CourseForm, CommonModule,FormsModule],
+  imports: [CourseForm, CommonModule,FormsModule,RouterLink],
   selector: 'app-admin-courses',
   styleUrl: './admin-courses.css',
   templateUrl: './admin-courses.html',
@@ -98,6 +99,37 @@ async changeCourseStatus(course: Course, event: Event) {
     checkbox.checked = oldStatus === 'active';
 
     alert('Failed to update course status');
+  }
+}
+
+async deleteCourse(course: Course): Promise<void> {
+  const confirmed = confirm(`Are you sure you want to delete "${course.title}"?`);
+
+  if (!confirmed) return;
+  try {
+    await this.courseService.deleteCourse(course.id);
+
+    this.courses = await this.courseService.getAllCourses();
+
+    if (this.selectedCourse?.id === course.id) {
+      this.selectedCourse = null;
+    }
+    this.cdr.detectChanges();
+
+  } catch (error) {
+    console.error('Failed to delete course', error);
+    alert('Failed to delete course.');
+  }
+}
+
+async assignInstructor(course: Course, email: string): Promise<void> {
+  try {
+    await this.courseService.assignCourseToInstructor(course.id, email);
+    this.courses = await this.courseService.getAllCourses();
+    this.cdr.detectChanges();
+    alert('Course assigned successfully.');
+  } catch (error: any) {
+    alert(error.message || 'Failed to assign course.');
   }
 }
 

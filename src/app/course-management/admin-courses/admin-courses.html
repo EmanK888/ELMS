@@ -1,18 +1,29 @@
 <div class="container-fluid">
- <div class="row">
-    <div class="col-12 col-md-10 d-flex align-items-center justify-content-center mb-3 mt-3">
-        <h1 class="d-flex align-items-center justify-content-center header">All Courses</h1>
+ <div class="row mt-3">
+    <div class="col-12 col-md-8 d-flex align-items-left justify-content-left mb-3 mt-3">
+        <h1 class="d-flex align-items-left  header">All Courses</h1>
     </div>
     
-    <div class="col-2">
-        <button type="button" class="btn-solid theme-accent d-flex align-items-center justify-content-center mb-3 mt-3 rounded-3  addbtn" (click)="openCourseForm()">
+    <div class="col-2 mr-5">
+        <button type="button" class="btn-solid theme-accent d-flex 
+        align-items-center justify-content-center mb-3 mt-3 rounded-3  addbtn" (click)="openCourseForm()">
             <b>Add Course</b></button>
     </div>
+    <div class="col-2">
+  <button
+  type="button"
+  routerLink="/admin"
+  class="btn-solid theme-accent d-flex align-items-center 
+  justify-content-center mb-3 mt-3 rounded-3 backbtn">
+  Back to Dashboard
+</button>
+    </div>
+
      <br/>
     <br/>
  </div>
  <div class=row>
-     <div class="col-6 col-md-6 d-flex mb-3 mt-3 ">
+     <div class="col-6 col-md-6 d-flex mb-4 mt-5 ">
          <div class="card custom-card text-white">
              <div class="card-body">
                  <h2> Total Courses: {{ courses.length }}</h2>
@@ -53,7 +64,7 @@
   <div  class="col-12 col-md-6 col-lg-4"
     *ngFor="let course of courses">
   <div
-    class="card mb-2 shadow-sm"
+    class="card mb-4 mr-3 shadow-sm"
     [class.border-primary]="selectedCourse?.id === course.id">
 
     <div class="card-body">
@@ -112,11 +123,31 @@
           (click)="selectCourse(course)">
           Edit
         </button>
+
+ <button type="button" 
+ class="btn btn-danger btn-sm" (click)="deleteCourse(course)">
+  <i class="bi bi-trash3 fs-5"></i>
+</button>
+
     </div>
     
+<div class="input-group input-group-sm mt-4">
+  <input
+    #emailInput
+    type="email"
+    class="form-control"
+    placeholder="Instructor email">
+  <button
+    type="button"
+    class="btn btn-success"
+    (click)="assignInstructor(course, emailInput.value)">
+    Assign
+  </button>
+</div>
     </div>
   </div>
 </div>
+
 
 </div>
 

@@ -179,4 +179,17 @@ async onSaveMaterial(data: {
   }
 }
 
+async deleteMaterial(id:string) :Promise<void>{
+if (!confirm('Delete this material?')) return;
+try{
+    await this.courseService.deleteMaterial(id);
+    this.materials = this.materials.filter(m => m.id !== id);
+    this.cdr.detectChanges();
+  } catch (error) {
+    console.error('Failed to delete material', error);
+    alert('Failed to delete material.');
+  }
 }
+}
+
+

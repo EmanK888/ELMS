@@ -80,9 +80,13 @@
 
              <div *ngIf="activeTab === 'details'" class="mt-3">
               <p>{{ selectedCourse.description }}</p>
-              <span class="badge bg-success">
-                {{ selectedCourse?.status }}
-              </span>
+              <span
+               class="badge"[ngClass]="{
+                 'bg-success': selectedCourse.status === 'active',
+                 'bg-danger': selectedCourse.status === 'archived'
+                        }">
+                 {{ selectedCourse.status }}
+                </span>
             </div>
 
              <div *ngIf="activeTab === 'materials'" class="mt-3">
@@ -101,11 +105,28 @@
   <div *ngIf="materials.length > 0; else noMaterials">
 
   <div class="card mb-2" *ngFor="let material of materials">
-    <div class="card-body">
+    <div class="card-body  d-flex align-items-center gap-3">
       <h6>{{ material.title }}</h6>
-    </div>
-  </div>
+        <a
+        [href]="material.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-primary"
+        title="Open material">
 
+        <i class="bi bi-link fs-3"></i>
+
+      </a>
+
+      <button
+     type="button"
+     class="btn btn-sm btn-outline-danger ms-auto"
+     aria-label="Delete"
+     (click)="deleteMaterial(material.id)">
+     Delete
+   </button>
+    </div>
+</div>
 </div>
 
 <ng-template #noMaterials>
@@ -126,7 +147,7 @@
     </div>
 
     </div> 
-</div>
+
 
 <div
   class="modal fade show d-block"

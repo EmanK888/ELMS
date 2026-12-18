@@ -107,4 +107,27 @@ async deleteMaterial(id:string){
   await deleteDoc(materialRef)
 }
 
+async assignCourseToInstructor(courseId:string,instEmail:string): Promise<void>
+{
+  const email = instEmail.trim().toLowerCase();
+ const q = query(collection(db, 'Users'), where('email', '==', email));
+  const snapshot = await getDocs(q);
+
+  if (snapshot.empty) {
+    throw new Error('No user found with this email.');
+  }
+
+    const instructor = snapshot.docs[0].data();
+
+  if (instructor['role'] !== 'instructor') {
+    throw new Error('This user is not an instructor.');
+  }
+  if (instructor['status'] !== 'active') {
+    throw new Error('This instructor account is not active.');
+  }
+   await updateDoc(doc(db, 'Courses', courseId), {
+    instructorId: instructor['uid']
+  });
+}
+
 }

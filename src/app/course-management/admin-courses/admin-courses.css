@@ -47,17 +47,17 @@
 }
 
 .header{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
     color: #29023a;
+    
 }
 
 .addbtn{
-   background-color:  #29023a;
+   background-color: #198754;
    color:white;
     border-radius: 0%;
     width: 120px;
     height: 40px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size:medium;
     margin-top: auto;
 }
@@ -66,4 +66,14 @@
     width:60px;
     height: fit-content;
     font-size: medium;
+}
+
+.backbtn{
+   background-color: #29023a;
+   color:white;
+    border-radius: 0%;
+    width: 150px;
+    height: 40px;
+    font-size:medium;
+    margin-top: auto;
 }
